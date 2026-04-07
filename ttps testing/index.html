@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>JESHROHN  </title>
+  
+ <style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #87ceeb, #ffb6c1);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+h2 { color: #fff; text-shadow: 2px 2px #000; }
+
+#chatbox {
+  width: 420px;
+  height: 520px;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 2px solid #fff;
+  padding: 15px;
+  margin-top: 20px;
+  background: rgba(0,0,0,0.5);
+}
+
+.message { margin: 10px 0; padding: 6px 8px; border-radius: 8px; max-width: 90%; }
+.user { background-color: rgba(56, 189, 248, 0.7); color: #000; align-self: flex-end; }
+.bot { background-color: rgba(34, 197, 94, 0.7); color: #000; align-self: flex-start; }
+
+input {
+  width: 300px;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #fff;
+  outline: none;
+}
+
+button {
+  padding: 10px 15px;
+  margin-left: 10px;
+  border-radius: 8px;
+  border: none;
+  background-color: #fff;
+  color: #111;
+  font-weight: bold;
+  cursor: pointer;
+}
+button:hover { background-color: #f0f0f0; }
+  </style>
+</head>
+<body>
+
+<h2 style="color: rgb(238, 4, 4);">CHALAKUDYKARAN JESHROHN</h2>
+<button onclick="startListening()">🎤 Speak</button>
+<p id="userText">You: speak ..</p>
+<p id="reply">Bot: answer..</p>
+
+<audio id="audioPlayer"></audio>
+
+<script>
+let recognition;
+
+// Check browser support
+if ('webkitSpeechRecognition' in window) {
+  recognition = new webkitSpeechRecognition();
+} else if ('SpeechRecognition' in window) {
+  recognition = new SpeechRecognition();
+} else {
+  alert("Your browser does not support Speech Recognition.");
+}
+
+// Recognition setup
+recognition.continuous = false;
+recognition.lang = 'en-US';
+recognition.interimResults = false;
+
+recognition.onresult = function(event) {
+  const transcript = event.results[0][0].transcript.toLowerCase();
+  document.getElementById("userText").innerText = "You: " + transcript;
+  respond(transcript);
+}
+
+recognition.onerror = function(event) {
+  console.error(event.error);
+}
+
+// Start listening
+function startListening() {
+  recognition.start();
+}
+
+// Responses with MP3
+const responses = {
+  "who are you": { text: "I am Jesrohn, your friendly chatbot!", audio: "audio/who_are_you.mp3" },
+  "i need help": { text: "I'm here to help you whats on your mind!", audio: "audio/can you help me.mp3" },
+  "how are you": { text: "I'm doing great!", audio: "audio/how_are_you.mp3" },
+  "where are you from": { text: "I am from the internet!", audio: "audio/where_are_you_from.mp3" },
+  "how old are you": { text: "I am timeless!", audio: "audio/how_old_are_you.mp3" },
+  "what is life": { text: "Life is what you make of it!", audio: "audio/what_is_life.mp3" },
+  "when is indian independence day": { text: "Indian Independence Day is on August 15th!", audio: "audio/when_is_indian_independence_day.mp3" },
+  "what is the capital of india": { text: "The capital of India is New Delhi!", audio: "audio/what_is_the_capital_of_india.mp3" },
+  "how can i get vitamin d naturally": { text: "You can get vitamin D naturally by spending time in sunlight, eating fatty fish, and consuming fortified foods!", audio: "audio/how_can_i_get_vitamin_d_naturally.mp3" },
+  "hello, good morning.": { text: "Hello! Good morning to you too! how can i help you", audio: "audio/hello_good_morning.mp3" },
+  "who is the prime minister of india": { text: "The prime minister of India is Narendra Modi!", audio: "audio/who_is_the_prime_minister_of_india.mp3" },
+  "what is your name": { text: "Jesrohn is a talented individual with a passion for technology and innovation!", audio: "audio/what_is_your_name.mp3" },
+  "do you have a favorite color": { text: "I like all colors, but if I had to choose, I'd say blue!", audio: "audio/do_you have_a_favorite_color.mp3" },
+  "what is the secret to happiness": { text: "The secret to happiness is finding joy in the little things and being grateful for what you have!", audio: "audio/what_is_the_secret_to_happiness.mp3" },
+  "can you tell me a joke": { text: "Sure! Why don't scientists trust atoms? Because they make up everything!", audio: "audio/can_you_tell_me_a_joke.mp3" },
+  "what is the meaning of life": { text: "The meaning of life is a philosophical question that has been debated for centuries. It can vary from person to person, but many believe it is to find happiness, purpose, and connection with others!", audio: "audio/what_is_the_meaning_of_life.mp3" },
+  "what is the weather today": { text: "feels likes 71!", audio: "audio/what_is_the_weather_like_today.mp3" }
+};
+
+function respond(input) {
+  let found = false;
+  for (let key in responses) {
+    if (input.includes(key)) {
+      const res = responses[key];
+      document.getElementById("reply").innerText = "Bot: " + res.text;
+
+      const player = document.getElementById("audioPlayer");
+      player.src = res.audio;
+      player.play().catch(err => console.error("Audio play failed:", err));
+
+      found = true;
+      break;
+    }
+  }
+  if (!found) {
+    document.getElementById("reply").innerText = "Bot: sorry, I don't understand.";
+  }
+}
+</script>
+
+</body>
+</html>
